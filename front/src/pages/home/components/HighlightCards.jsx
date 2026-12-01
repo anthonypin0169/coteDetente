@@ -25,9 +25,12 @@ export default function HighlightCards() {
     useEffect(()=>{
         const loadHighlightCards = async () => {
             try{
-                const { data } = await apiFetch("/api/highlight-cards")
+                const { ok, data } = await apiFetch("/api/highlight-cards")
 
-                setHighlightCardList(data)
+                /*Sans ce test, une API en panne donne data = null et le .map plante toute la page*/
+                if(ok && data){
+                    setHighlightCardList(data)
+                }
             }catch(error){
                 return(error.message)
             }
